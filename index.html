@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>net-Vitrin</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="brand">
+    <img class="header-logo" src="kapak/net-vitrin.webp" alt="" width="32" height="32">
+    <span class="brand-text">NET-VİTRİN</span>
+  </div>
+  <nav class="site-nav">
+    <a href="urunler.html">Ürünler</a>
+    <a href="urunler.html#iletisim">İletişim</a>
+  </nav>
+</header>
+
+<section class="landing">
+  <div class="landing-content">
+    <img class="landing-logo" src="kapak/net-vitrin.webp" alt="" width="140" height="140" style="margin-inline:auto">
+    <h1 class="landing-title">NET-VİTRİN</h1>
+    <p class="landing-desc">3D tasarımlarımı inceleyebileceğin, beğendiğin ürünü sipariş talebine dönüştürebileceğin vitrin. Kendi tasarımlarım, seçili hazır modeller ve sana özel üretimler burada.</p>
+    <a href="urunler.html" class="btn-primary landing-btn">ÜRÜNLERİ İNCELE</a>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <p>Sorularınız için: <a id="iletisimMail" href="#"></a></p>
+</footer>
+
+<script src="js/ayarlar.js"></script>
+<script>
+  document.getElementById("iletisimMail").href = "mailto:" + ILETISIM_EPOSTA;
+  document.getElementById("iletisimMail").textContent = ILETISIM_EPOSTA;
+</script>
+
+</body>
+</html>
