@@ -14,7 +14,14 @@ function oge(etiket, sinif, metin) {
   return o;
 }
 const para = tutar => Number(tutar).toLocaleString("tr-TR") + " ₺";
-const fiyatYaz = urun => urun.fiyat === null ? "———" : para(urun.fiyat);
+const fiyatYaz = urun => urun.fiyat === null ? "İletişime geçiniz" : para(urun.fiyat);
+const dugmeYaz = urun => !urun.stokta ? "Stokta yok" : urun.fiyat === null ? "Bize yazın" : "Sepete ekle";
+function dugmeyeBas(urun) {
+  if (urun.fiyat !== null) { sepeteEkle(urun.id); return; }
+  if (!bul("ozelAciklama").value.trim()) bul("ozelAciklama").value = urun.isim + " (" + urun.id + ") hakkında: ";
+  bul("ozel-siparis").scrollIntoView();
+  bul("ozelAd").focus({ preventScroll: true });
+}
 const modelAdresi = urun => urun.hariciModel || (urun.dosyaAdi ? "modeller/" + encodeURIComponent(urun.dosyaAdi) + ".glb" : "");
 const suruceResmi = (id, en) => "https://drive.google.com/thumbnail?id=" + encodeURIComponent(id) + "&sz=w" + en;
 
@@ -54,18 +61,17 @@ function kartOlustur(urun) {
   if (!resim.getAttribute("src")) resim.onerror();
   medya.appendChild(resimYeri);
   if (modelAdresi(urun)) medya.appendChild(oge("span", "rozet-3b", "3B"));
-  if (!urun.stokta) medya.appendChild(oge("div", "stok-etiket", "STOKTA YOK"));
+  if (!urun.stokta) medya.appendChild(oge("div", "stok-etiket", "Stokta yok"));
 
   const govde = oge("div", "product-card-body");
   govde.appendChild(oge("div", "product-name", urun.isim));
-  govde.appendChild(oge("div", "product-id", "Stok Kodu: " + urun.id));
   govde.appendChild(oge("div", "product-meta", urun.olcu + " · " + urun.malzeme));
   if (urun.atif) govde.appendChild(oge("div", "product-atif", urun.atif));
   const satir = oge("div", "product-row");
-  satir.appendChild(oge("span", "product-price", fiyatYaz(urun)));
-  const ekle = oge("button", "btn-add", urun.stokta ? "SEPETE EKLE" : "STOKTA YOK");
+  satir.appendChild(oge("span", urun.fiyat === null ? "fiyatsiz" : "product-price", fiyatYaz(urun)));
+  const ekle = oge("button", "btn-add", dugmeYaz(urun));
   ekle.disabled = !urun.stokta;
-  ekle.addEventListener("click", e => { e.stopPropagation(); sepeteEkle(urun.id); });
+  ekle.addEventListener("click", e => { e.stopPropagation(); dugmeyeBas(urun); });
   satir.appendChild(ekle);
   govde.appendChild(satir);
   kart.append(medya, govde);
@@ -111,19 +117,20 @@ function urunuAc(urun) {
     });
     goster.appendChild(serit);
   }
-  bul("heroId").textContent = "Stok Kodu: " + urun.id;
+  bul("heroId").textContent = urun.id;
   bul("heroBaslik").textContent = urun.isim;
   bul("heroAciklama").textContent = urun.aciklama;
   bul("heroFiyat").textContent = fiyatYaz(urun);
+  bul("heroFiyat").className = urun.fiyat === null ? "fiyatsiz" : "spec-price";
   bul("heroOlcu").textContent = urun.olcu;
   bul("heroMalzeme").textContent = urun.malzeme;
   bul("heroSure").textContent = urun.uretimSuresi;
   bul("heroAtif").textContent = urun.atif;
   bul("heroAtif").style.display = urun.atif ? "block" : "none";
   const ekle = bul("heroSepetEkle");
-  ekle.textContent = urun.stokta ? "SEPETE EKLE" : "STOKTA YOK";
+  ekle.textContent = dugmeYaz(urun);
   ekle.disabled = !urun.stokta;
-  ekle.onclick = () => sepeteEkle(urun.id);
+  ekle.onclick = () => dugmeyeBas(urun);
   bul("hero").style.display = "";
   window.scrollTo({ top: 0, behavior: "smooth" });
 }

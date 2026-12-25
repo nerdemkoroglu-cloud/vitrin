@@ -7,27 +7,27 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&family=Saira:wght@600;700&display=swap" rel="stylesheet">
 
 <link rel="icon" href="favicon.ico">
 
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2.1">
 </head>
 <body>
 
 <header class="site-header">
   <div class="brand">
     <img class="header-logo" src="kapak/net-vitrin.webp" alt="" width="32" height="32">
-    <span class="brand-text">NET-VİTRİN</span>
+    <span class="brand-text">net-Vitrin</span>
   </div>
   <nav class="site-nav">
-    <a href="index.html">Ana Sayfa</a>
+    <a href="index.html">Ana sayfa</a>
     <a href="#urunler">Ürünler</a>
-    <a href="#ozel-siparis">Özel Sipariş</a>
+    <a href="#ozel-siparis">Özel sipariş</a>
     <a href="#iletisim">İletişim</a>
   </nav>
   <button class="cart-btn" id="sepetButon">
-    SEPET <span class="cart-count" id="sepetSayac">0</span>
+    Sepet <span class="cart-count" id="sepetSayac">0</span>
   </button>
 </header>
 
@@ -35,30 +35,28 @@
   <div class="hero-viewer" id="heroViewer"></div>
 
   <div class="hero-spec" id="heroSpec">
-    <div class="spec-eyebrow">ÖNE ÇIKAN MODEL</div>
-    <p class="spec-id" id="heroId"></p>
     <h1 class="spec-title" id="heroBaslik">Model adı</h1>
     <p class="spec-desc" id="heroAciklama">Açıklama buraya gelecek.</p>
 
     <dl class="spec-list" id="heroOzellikler">
+      <div><dt>Stok kodu</dt><dd id="heroId"></dd></div>
       <div><dt>Ölçü</dt><dd id="heroOlcu"></dd></div>
       <div><dt>Malzeme</dt><dd id="heroMalzeme"></dd></div>
-      <div><dt>Üretim Süresi</dt><dd id="heroSure"></dd></div>
+      <div><dt>Üretim süresi</dt><dd id="heroSure"></dd></div>
     </dl>
 
     <p class="spec-atif" id="heroAtif" style="display:none;"></p>
 
     <div class="spec-price-row">
       <span class="spec-price" id="heroFiyat">— ₺</span>
-      <button class="btn-primary" id="heroSepetEkle">SEPETE EKLE</button>
+      <button class="btn-primary" id="heroSepetEkle">Sepete ekle</button>
     </div>
   </div>
 </section>
 
 <section class="catalog" id="urunler">
   <div class="catalog-header">
-    <span class="catalog-index">01</span>
-    <h2>Katalog</h2>
+    <h2>Ürünler</h2>
   </div>
     <div class="kategori-filtre" id="kategoriFiltre"></div>
   <div class="product-grid" id="urunIzgara">
@@ -66,16 +64,15 @@
   </div>
 </section>
 
-<section class="custom-order" id="ozel-siparis">
+<div class="siparis-bandi"><section class="custom-order" id="ozel-siparis">
   <div class="catalog-header">
-    <span class="catalog-index">02</span>
-    <h2>Özel Sipariş</h2>
+    <h2>Özel sipariş</h2>
   </div>
-  <p class="custom-order-desc">Aklındaki tasarımı anlat, varsa referans fotoğraf ekle. İnceleyip sana dönüş yapacağım. Bu bir sipariş taahhüdü değildir, ön değerlendirme talebidir.</p>
+  <p class="custom-order-desc">Aklınızdakini anlatın, varsa resmini ekleyin. İnceleyip size döneriz. Bu bir satış sözü değil, ön değerlendirme talebidir.</p>
 
   <form class="custom-order-form" id="ozelSiparisForm">
     <label>
-      Ad Soyad
+      Ad soyad
       <input type="text" name="adSoyad" id="ozelAd" autocomplete="name" maxlength="80" required>
     </label>
       <label>
@@ -88,18 +85,18 @@
     </label>
 
     <label>
-      Talep Açıklaması
-      <textarea name="aciklama" id="ozelAciklama" maxlength="3000" rows="4" required placeholder="Ne tür bir ürün istiyorsun, ölçü, malzeme tercihi vb."></textarea>
+      Ne istiyorsunuz?
+      <textarea name="aciklama" id="ozelAciklama" maxlength="3000" rows="4" required placeholder="Ürün, ölçü, renk, malzeme"></textarea>
     </label>
     <label>
-      Referans Görsel (opsiyonel)
+      Örnek resim (isteğe bağlı)
       <input type="file" name="gorsel" id="ozelGorsel" accept="image/*">
     </label>
     <div class="tuzak" aria-hidden="true"><input type="text" id="ozelWeb" tabindex="-1" autocomplete="off"></div>
-    <button type="submit" class="btn-primary" id="ozelGonder">TALEBİ GÖNDER</button>
+    <button type="submit" class="btn-primary" id="ozelGonder">Talebi gönder</button>
     <p class="custom-order-status" id="ozelSiparisDurum"></p>
   </form>
-</section>
+</section></div>
 
 <aside class="cart-panel" id="sepetPanel">
   <div class="cart-panel-header">
@@ -113,8 +110,8 @@
       <span id="sepetToplam">0 ₺</span>
     </div>
     <label class="cart-field">
-      Ad Soyad
-      <input type="text" id="sepetAd" autocomplete="name" maxlength="80" placeholder="Ad Soyad">
+      Ad soyad
+      <input type="text" id="sepetAd" autocomplete="name" maxlength="80" placeholder="Ad soyad">
     </label>
     <label class="cart-field">
       Telefon
@@ -125,11 +122,11 @@
       <input type="email" id="sepetEposta" autocomplete="email" maxlength="100">
     </label>
     <label class="cart-field">
-      Not (opsiyonel)
+      Not (isteğe bağlı)
       <input type="text" id="sepetNot" maxlength="500" placeholder="Siparişinizle ilgili kısa not">
     </label>
     <div class="tuzak" aria-hidden="true"><input type="text" id="sepetWeb" tabindex="-1" autocomplete="off"></div>
-    <button class="btn-primary btn-full" id="siparisGonder">SİPARİŞİ GÖNDER</button>
+    <button class="btn-primary btn-full" id="siparisGonder">Siparişi gönder</button>
     <p class="cart-note" id="sepetDurum"></p>
     <p class="cart-note">Ödeme bu site üzerinden alınmaz. Bu bir sipariş taahhüdü değil, taleptir; size dönüş yapılır.</p>
   </div>
@@ -138,17 +135,17 @@
 
 <footer class="site-footer" id="iletisim">
   <p>Sorularınız için: <a id="iletisimMail" href="#"></a></p>
-  <p id="surumBilgisi" style="font-size:10px; color:var(--ink-dim); margin-top:8px;"></p>
+  <p id="surumBilgisi"></p>
 </footer>
 
 <div class="onay-overlay" id="onayOverlay">
   <div class="onay-kutu">
     <p class="onay-mesaj">Talebiniz alınmıştır.<br>Talep Numarası: <b id="onayNo"></b><br>En kısa sürede dönüş yapılacaktır.</p>
-    <button class="btn-primary" id="onayTamam">TAMAM</button>
+    <button class="btn-primary" id="onayTamam">Tamam</button>
   </div>
 </div>
-<script src="js/ayarlar.js"></script>
-<script src="js/dukkan.js"></script>
-<script src="js/sepet.js"></script>
+<script src="js/ayarlar.js?v=2.1"></script>
+<script src="js/dukkan.js?v=2.1"></script>
+<script src="js/sepet.js?v=2.1"></script>
 </body>
 </html>

@@ -1,493 +1,102 @@
-:root{
-  /* ============ RENKLER ============ */
-  --bg: #1B1B1D;              /* sayfa arka planı */
-  --panel: #232326;           /* kart/panel arka planı */
-  --ink: #F2F0EA;             /* ana metin rengi */
-  --ink-dim: #A8A6A0;         /* soluk/ikincil metin rengi */
-  --steel: #5C7A94;           /* vurgu rengi (mavi-gri) */
-  --amber: #E4A33B;           /* vurgu rengi (turuncu, fiyat/buton) */
-  --line: #38383C;            /* çizgi/kenarlık rengi */
+:root{ color-scheme:light; --gok:#bfdeee; --gok2:#8fc0dc; --gokyazi:#17374a; --derin:#1f4d68; --bordo:#8a1f3a; --bordo2:#a12848; --zemin:#f8fafc; --kagit:#ffffff; --yazi:#1f2a33; --soluk:#51606c; --cizgi:#d5e1ea; --bant:#e4f0f7; --secili:#1f4d68; --secyazi:#fff; --alan:#ffffff; --alanc:#9fb3c1; --bg:var(--zemin); --ink-dim:var(--soluk); --amber:var(--bordo); --line:var(--cizgi); --kose:10px; --isaret:brightness(0) saturate(100%) invert(18%) sepia(29%) saturate(1300%) hue-rotate(160deg); }
+:root[data-theme=dark]{ color-scheme:dark; --zemin:#141b21; --kagit:#1d262e; --yazi:#eaf1f5; --soluk:#afbec9; --cizgi:#33414c; --bant:#1a232a; --secili:#a9d3e8; --secyazi:#17374a; --alan:#141b21; --alanc:#526370; --amber:#f3a3b6; --gok:#a9d3e8; --gok2:#79afcd; --bordo:#a32c4a; --bordo2:#b93a59; }
+*{ box-sizing:border-box; margin:0; padding:0; min-width:0; }
+html{ scroll-behavior:smooth; }
+body{ background:var(--zemin); color:var(--yazi); font:17px/1.55 Figtree,system-ui,sans-serif; overflow-x:clip; }
+h1,h2,h3,.product-name,.brand-text{ font-family:Saira,Figtree,sans-serif; line-height:1.12; font-weight:700; text-wrap:balance; }
+a{ color:inherit; } button,input,textarea{ font:inherit; } button{ cursor:pointer; }
+:focus-visible{ outline:3px solid #e58ca3; outline-offset:2px; }
+img{ display:block; max-width:100%; }
 
-  /* ============ FONT AİLELERİ ============ */
-  --font-display: 'Space Grotesk', sans-serif;   /* başlıklar */
-  --font-body: 'Inter', sans-serif;              /* gövde metni, form alanları */
-  --font-mono: 'JetBrains Mono', monospace;      /* etiket, buton, teknik veri */
-  --font-fiyat: Arial, Helvetica, sans-serif;    /* tüm fiyat/tutar alanları */
+.site-header{ position:sticky; top:0; z-index:20; background:var(--gok); color:var(--gokyazi); display:flex; align-items:center; gap:14px 28px; padding:12px max(5vw,16px); flex-wrap:wrap; }
+.brand{ display:flex; align-items:center; gap:12px; font-size:22px; }
+.header-logo{ width:34px; height:34px; object-fit:contain; }
+.site-nav{ display:flex; gap:24px; margin-left:auto; font-weight:500; }
+.site-nav a{ text-decoration:none; padding:9px 0; } .site-nav a:hover{ text-decoration:underline; text-underline-offset:5px; }
+.cart-btn{ min-height:44px; padding:8px 16px; border-radius:6px; border:0; background:#ffffffd9; color:var(--gokyazi); font-weight:600; }
+.cart-btn:hover{ background:#fff; } .cart-count{ color:#8a1f3a; margin-left:4px; }
 
-  /* ============ YAZI BOYUTLARI — HEADER ============ */
-  --boyut-marka: 20px;              /* .brand-mark logo yanındaki işaret */
-  --boyut-nav: 14px;                /* .site-nav üst menü linkleri */
-  --boyut-sepet-buton: 13px;        /* .cart-btn üst SEPET butonu */
+.btn-primary,.btn-add{ min-height:48px; padding:10px 22px; border-radius:6px; border:0; background:var(--bordo); color:#fff; font-weight:600; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; }
+.btn-primary:hover,.btn-add:hover{ background:var(--bordo2); }
+.btn-primary:disabled,.btn-add:disabled{ background:var(--bant); color:var(--soluk); cursor:not-allowed; }
+.btn-add{ min-height:44px; padding:8px 16px; font-size:16px; } .btn-full{ width:100%; }
 
-  /* ============ YAZI BOYUTLARI — HERO (ÖNE ÇIKAN ÜRÜN) ============ */
-  --boyut-hero-eyebrow: 12px;       /* .spec-eyebrow "ÖNE ÇIKAN MODEL" yazısı */
-  --boyut-hero-id: 10px;            /* .spec-id hero'daki stok kodu */
-  --boyut-hero-baslik: 40px;        /* .spec-title ürün adı (hero) */
-  --boyut-hero-baslik-mobil: 30px;  /* .spec-title mobil görünümde küçültülmüş hali */
-  --boyut-hero-liste-etiket: 11px;  /* .spec-list dt (Ölçü/Malzeme/Süre etiketleri) */
-  --boyut-hero-liste-deger: 14px;   /* .spec-list dd (Ölçü/Malzeme/Süre değerleri) */
-  --boyut-hero-atif: 12px;          /* .spec-atif lisans/atıf notu (hero) */
-  --boyut-hero-fiyat: 26px;         /* .spec-price hero'daki büyük fiyat */
+.hero{ display:grid; grid-template-columns:1.25fr 1fr; background:var(--kagit); border-bottom:1px solid var(--cizgi); }
+.hero-viewer{ display:flex; flex-direction:column; height:540px; background:linear-gradient(150deg,var(--gok),var(--gok2)); }
+.hero-medya-ana{ flex:1; min-height:0; }
+.hero-medya-ana img,.hero-medya-ana model-viewer{ width:100%; height:100%; object-fit:contain; --poster-color:transparent; }
+.hero-thumb-serit{ flex:none; display:flex; gap:10px; padding:12px; overflow-x:auto; background:var(--gok2); }
+.hero-thumb{ flex:none; width:60px; height:60px; border-radius:8px; border:2px solid transparent; background:var(--gok); color:var(--gokyazi); overflow:hidden; font-weight:600; }
+.hero-thumb.aktif{ border-color:#8a1f3a; } .hero-thumb img{ width:100%; height:100%; object-fit:cover; }
+.hero-spec{ padding:clamp(26px,4vw,60px); display:flex; flex-direction:column; justify-content:center; align-items:flex-start; }
+.spec-title{ font-size:clamp(30px,3.6vw,44px); margin-bottom:12px; }
+.spec-desc{ color:var(--soluk); max-width:44ch; }
+.spec-list{ width:100%; margin:24px 0; border-top:1px solid var(--cizgi); }
+.spec-list div{ display:flex; justify-content:space-between; gap:18px; padding:11px 0; border-bottom:1px solid var(--cizgi); }
+.spec-list dt{ color:var(--soluk); } .spec-list dd{ font-weight:600; text-align:right; }
+.spec-atif,.product-atif{ font-size:15px; color:var(--soluk); margin-bottom:14px; }
+.spec-price-row{ display:flex; align-items:center; gap:22px; flex-wrap:wrap; }
+.spec-price{ font:700 30px Saira,sans-serif; }
 
-  /* ============ YAZI BOYUTLARI — GENEL BUTON ============ */
-  --boyut-buton-ana: 13px;          /* .btn-primary tüm ana butonlar */
-
-  /* ============ YAZI BOYUTLARI — KATALOG BAŞLIĞI ============ */
-  --boyut-katalog-index: 14px;      /* .catalog-index "01" gibi numaralar */
-  --boyut-katalog-baslik: 24px;     /* .catalog-header h2 "Katalog" başlığı */
-
-  /* ============ YAZI BOYUTLARI — ÜRÜN KARTI ============ */
-  --boyut-stok-etiket: 10px;        /* .stok-etiket "STOKTA YOK" rozeti */
-  --boyut-urun-adi: 18px;           /* .product-name kart üzerindeki ürün adı */
-  --boyut-urun-id: 10px;            /* .product-id "Stok Kodu: ..." satırı */
-  --boyut-urun-meta: 12px;          /* .product-meta ölçü · malzeme satırı */
-  --boyut-urun-atif: 11px;          /* .product-atif lisans/atıf notu (kart) */
-  --boyut-urun-fiyat: 15px;         /* .product-price kart üzerindeki fiyat */
-  --boyut-buton-ekle: 12px;         /* .btn-add "SEPETE EKLE" (kart içi) */
-
-  /* ============ YAZI BOYUTLARI — ÖZEL SİPARİŞ FORMU ============ */
-  --boyut-form-etiket: 12px;        /* .custom-order-form label alan başlıkları */
-  --boyut-form-girdi: 14px;         /* .custom-order-form input/textarea */
-  --boyut-form-durum: 13px;         /* .custom-order-status "Gönderiliyor..." vb. */
-
-  /* ============ YAZI BOYUTLARI — SEPET PANELİ ============ */
-  --boyut-sepet-kapat: 16px;        /* .cart-panel-header button (✕ ikonu) */
-  --boyut-sepet-satir: 14px;        /* .cart-item ürün satırı genel boyut */
-  --boyut-sepet-meta: 12px;         /* .cart-item-meta adet/yardımcı yazı */
-  --boyut-sepet-fiyat: 15px;        /* .cart-item-fiyat satır fiyatı */
-  --boyut-sepet-kaldir: 12px;       /* .cart-item-remove "Kaldır" yazısı */
-  --boyut-sepet-qty: 14px;          /* .qty-btn artı/eksi butonları */
-  --boyut-sepet-alan-etiket: 11px;  /* .cart-field Ad Soyad/Telefon başlıkları */
-  --boyut-sepet-alan-girdi: 14px;   /* .cart-field input */
-  --boyut-sepet-yari-buton: 12px;   /* .btn-half (varsa ikili buton düzeni) */
-  --boyut-sepet-toplam: 19px;       /* .cart-total-row dip toplam yazısı */
-  --boyut-sepet-not: 11px;          /* .cart-note ödeme/bilgi notu */
-
-  /* ============ YAZI BOYUTLARI — FOOTER ============ */
-  --boyut-footer: 13px;             /* .site-footer alt bilgi satırı */
-
-  /* ============ YAZI BOYUTLARI — ANA SAYFA (LANDING) ============ */
-  --boyut-landing-mark: 40px;       /* .landing-mark büyük logo işareti */
-  --boyut-landing-baslik: 48px;     /* .landing-title "NET-VİTRİN" büyük başlık */
-  --boyut-landing-aciklama: 16px;   /* .landing-desc tanıtım metni */
-  --boyut-landing-buton: 14px;      /* .landing-btn "ÜRÜNLERİ İNCELE" */
-
-  /* ============ YAZI BOYUTLARI — KATEGORİ FİLTRESİ ============ */
-  --boyut-filtre-buton: 12px;       /* .filtre-btn Tümü/Figür/Elektronik vb. */
-
-  /* ============ YAZI BOYUTLARI — MEDYA/GALERİ ============ */
-  --boyut-medya-placeholder: 12px;  /* .medya-placeholder "Görsel yakında..." */
-  --boyut-hero-thumb-3d: 11px;      /* .hero-thumb-3d küçük resimdeki "3D" yazısı */
-
-  /* ============ YAZI BOYUTLARI — ONAY POP-UP ============ */
-  --boyut-onay-mesaj: 15px;         /* .onay-mesaj sipariş onay penceresi metni */
-}
-
-*{ box-sizing: border-box; margin:0; padding:0; }
-
-body{
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-body);
-  line-height: 1.5;
-}
-
-a{ color: inherit; text-decoration: none; }
-
-/* ---------- Header ---------- */
-.site-header{
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  padding: 20px 32px;
-  border-bottom: 1px solid var(--line);
-  position: sticky;
-  top: 0;
-  background: rgba(27,27,29,0.9);
-  backdrop-filter: blur(6px);
-  z-index: 20;
-}
-.brand{ display:flex; align-items:center; gap:10px; font-family: var(--font-display); letter-spacing: 0.08em; }
-.brand-mark{ color: var(--amber); font-size: var(--boyut-marka); }
-.site-nav{ display:flex; gap: 28px; font-size: var(--boyut-nav); color: var(--ink-dim); }
-.site-nav a:hover{ color: var(--ink); }
-.cart-btn{
-  font-family: var(--font-mono);
-  font-size: var(--boyut-sepet-buton);
-  background: transparent;
-  border: 1px solid var(--line);
-  color: var(--ink);
-  padding: 8px 14px;
-  cursor: pointer;
-  display:flex;
-  gap:8px;
-}
-.cart-btn:hover{ border-color: var(--steel); }
-.cart-count{ color: var(--amber); }
-
-/* ---------- Hero ---------- */
-.hero{
-  display:grid;
-  grid-template-columns: 1.3fr 1fr;
-  gap: 0;
-  border-bottom: 1px solid var(--line);
-  min-height: 560px;
-}
-.hero-viewer{
-  background:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 32px 32px;
-  border-right: 1px solid var(--line);
-  height: 560px;
-  overflow: hidden;
-}
-.hero-viewer model-viewer{ width:100%; height:100%; }
-
-.hero-spec{
-  padding: 48px;
-  display:flex;
-  flex-direction: column;
-  justify-content: center;
-}
-.spec-eyebrow{
-  font-family: var(--font-mono);
-  font-size: var(--boyut-hero-eyebrow);
-  color: var(--steel);
-  letter-spacing: 0.12em;
-  margin-bottom: 12px;
-}
-.spec-id{ font-family: var(--font-mono); font-size: var(--boyut-hero-id); color: var(--ink-dim); margin-bottom: 8px; }
-.product-id{ font-family: var(--font-mono); font-size: var(--boyut-urun-id); color: var(--ink-dim); }
-.spec-title{
-  font-family: var(--font-display);
-  font-size: var(--boyut-hero-baslik);
-  font-weight: 500;
-  margin-bottom: 16px;
-}
-.spec-desc{ color: var(--ink-dim); margin-bottom: 28px; max-width: 42ch; }
-
-.spec-list{
-  display:grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px 24px;
-  margin-bottom: 32px;
-  padding-top: 20px;
-  border-top: 1px dashed var(--line);
-}
-.spec-list div{ display:flex; flex-direction: column; gap:4px; }
-.spec-list dt{
-  font-family: var(--font-mono);
-  font-size: var(--boyut-hero-liste-etiket);
-  color: var(--ink-dim);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-}
-.spec-list dd{ font-family: var(--font-mono); font-size: var(--boyut-hero-liste-deger); }
-
-.spec-atif{ font-size: var(--boyut-hero-atif); color: var(--ink-dim); margin-bottom: 20px; font-style: italic; }
-
-.product-atif{ font-size: var(--boyut-urun-atif); color: var(--ink-dim); font-style: italic; }
-
-.spec-price-row{ display:flex; align-items:center; gap: 20px; }
-.spec-price{ font-family: var(--font-fiyat); font-size: var(--boyut-hero-fiyat); color: var(--amber); }
-
-.btn-primary{
-  font-family: var(--font-mono);
-  font-size: var(--boyut-buton-ana);
-  letter-spacing: 0.06em;
-  background: var(--amber);
-  color: #1B1B1D;
-  border: none;
-  padding: 12px 20px;
-  cursor: pointer;
-  transition: opacity 0.15s;
-}
-.btn-primary:hover{ opacity: 0.85; }
-.btn-full{ width: 100%; }
-
-/* ---------- Catalog ---------- */
-.catalog{ padding: 64px 32px; }
-.catalog-header{
-  display:flex;
-  align-items:baseline;
-  gap: 12px;
-  margin-bottom: 32px;
-}
-.catalog-index{ font-family: var(--font-mono); color: var(--steel); font-size: var(--boyut-katalog-index); }
-.catalog-header h2{ font-family: var(--font-display); font-size: var(--boyut-katalog-baslik); font-weight: 500; }
-
-.product-grid{
-  display:grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 24px;
-}
-.product-card{
-  background: var(--panel);
-  border: 1px solid var(--line);
-  display:flex;
-  flex-direction: column;
-}
-.card-media{ position: relative; }
-.stok-etiket{
-  position: absolute; top: 10px; right: 10px;
-  background: var(--bg); color: var(--ink-dim);
-  font-family: var(--font-mono); font-size: var(--boyut-stok-etiket);
-  letter-spacing: 0.06em; padding: 4px 8px;
-  border: 1px solid var(--line);
-}
-.btn-add:disabled{ opacity: 0.4; cursor: not-allowed; }
-.btn-add:disabled:hover{ background: transparent; color: var(--ink); }
-.product-card model-viewer{
-  width:100%;
-  height: 220px;
-  --poster-color: transparent;
-}
-.product-card-body{ padding: 16px; display:flex; flex-direction:column; gap:8px; }
-.product-name{ font-family: var(--font-display); font-size: var(--boyut-urun-adi); }
-.product-meta{ font-family: var(--font-mono); font-size: var(--boyut-urun-meta); color: var(--ink-dim); }
-.product-row{ display:flex; justify-content:space-between; align-items:center; margin-top: 8px; }
-.product-price{ font-family: var(--font-fiyat); color: var(--amber); font-size: var(--boyut-urun-fiyat); }
-.btn-add{
-  font-family: var(--font-mono);
-  font-size: var(--boyut-buton-ekle);
-  background: transparent;
-  border: 1px solid var(--steel);
-  color: var(--ink);
-  padding: 8px 12px;
-  cursor: pointer;
-}
-.btn-add:hover{ background: var(--steel); color: var(--bg); }
-
-/* ---------- Custom order ---------- */
-.custom-order{ padding: 64px 32px; border-top: 1px solid var(--line); }
-.custom-order-desc{ color: var(--ink-dim); max-width: 60ch; margin-bottom: 28px; }
-.custom-order-form{
-  display:flex; flex-direction:column; gap:18px; max-width: 480px;
-}
-.custom-order-form label{
-  display:flex; flex-direction:column; gap:6px;
-  font-family: var(--font-mono); font-size: var(--boyut-form-etiket); color: var(--ink-dim);
-  text-transform: uppercase; letter-spacing: 0.06em;
-}
-.custom-order-form input,
-.custom-order-form textarea{
-  font-family: var(--font-body); font-size: var(--boyut-form-girdi); color: var(--ink);
-  background: var(--panel); border: 1px solid var(--line);
-  padding: 10px 12px; resize: vertical;
-}
-.custom-order-form input:focus,
-.custom-order-form textarea:focus{ outline: none; border-color: var(--steel); }
-.custom-order-status{ font-size: var(--boyut-form-durum); min-height: 18px; }
-
-/* ---------- Cart panel ---------- */
-.cart-panel{
-  position: fixed;
-  top:0; right:0;
-  width: 380px;
-  max-width: 92vw;
-  height: 100vh;
-  background: var(--panel);
-  border-left: 1px solid var(--line);
-  display:flex;
-  flex-direction: column;
-  transform: translateX(100%);
-  transition: transform 0.25s ease;
-  z-index: 40;
-}
-.cart-panel.open{ transform: translateX(0); }
-.cart-panel-header{
-  display:flex; justify-content:space-between; align-items:center;
-  padding: 20px; border-bottom: 1px solid var(--line);
-  font-family: var(--font-display);
-}
-.cart-panel-header button{ background:none; border:none; color: var(--ink); font-size:var(--boyut-sepet-kapat); cursor:pointer; }
-.cart-items{ flex:1; overflow-y:auto; padding: 16px 20px; display:flex; flex-direction:column; gap:14px; }
-.cart-item{ display:flex; justify-content:space-between; gap:10px; font-size: var(--boyut-sepet-satir); border-bottom: 1px dashed var(--line); padding-bottom: 12px; }
-.cart-item-name{ font-weight: 500; }
-.cart-item-meta{ font-family: var(--font-mono); font-size:var(--boyut-sepet-meta); color: var(--ink-dim); margin-top:4px; }
-.cart-item-fiyat{
-  font-family: var(--font-fiyat);
-  font-size: var(--boyut-sepet-fiyat);
-  color: var(--amber);
-  margin-top: 4px;
-}
-.cart-item-remove{ background:none; border:none; color: var(--ink-dim); cursor:pointer; font-size:var(--boyut-sepet-kaldir); }
-.cart-item-qty{ display:flex; align-items:center; gap:8px; margin-top:6px; }
-.qty-btn{
-  width: 22px; height: 22px;
-  font-family: var(--font-mono); font-size: var(--boyut-sepet-qty);
-  background: transparent; border: 1px solid var(--line); color: var(--ink);
-  cursor: pointer; line-height: 1;
-}
-.qty-btn:hover{ border-color: var(--steel); }
-.cart-footer{ padding: 20px; border-top: 1px solid var(--line); }
-.cart-field{
-  display:flex; flex-direction:column; gap:4px;
-  font-family: var(--font-mono); font-size: var(--boyut-sepet-alan-etiket); color: var(--ink-dim);
-  text-transform: uppercase; letter-spacing: 0.06em;
-  margin-bottom: 12px;
-}
-.cart-field input{
-  font-family: var(--font-body); font-size: var(--boyut-sepet-alan-girdi); color: var(--ink);
-  background: var(--panel); border: 1px solid var(--line);
-  padding: 8px 10px;
-}
-.cart-field input:focus{ outline: none; border-color: var(--steel); }
-.cart-btn-row{ display:flex; gap: 10px; margin-bottom: 14px; }
-.btn-half{ flex: 1; font-size: var(--boyut-sepet-yari-buton); padding: 12px 8px; }
-.cart-total-row{ display:flex; justify-content:space-between; font-family: var(--font-fiyat); margin-bottom: 14px; font-size: var(--boyut-sepet-toplam); }
-.cart-note{ font-size: var(--boyut-sepet-not); color: var(--ink-dim); margin-top: 10px; }
-
-.cart-overlay{
-  position: fixed; inset:0; background: rgba(0,0,0,0.5);
-  opacity:0; pointer-events:none; transition: opacity 0.2s;
-  z-index: 30;
-}
-.cart-overlay.open{ opacity:1; pointer-events:all; }
-
-/* ---------- Footer ---------- */
-.site-footer{
-  padding: 32px; text-align:center; color: var(--ink-dim);
-  font-family: var(--font-mono); font-size: var(--boyut-footer);
-  border-top: 1px solid var(--line);
-}
-
-/* ---------- Responsive ---------- */
-@media (max-width: 860px){
-  .hero{ grid-template-columns: 1fr; }
-  .hero-viewer{ border-right:none; border-bottom: 1px solid var(--line); height: 320px; }
-  .spec-title{ font-size: var(--boyut-hero-baslik-mobil); }
-}
-/* ---------- Landing ---------- */
-.landing{
-  min-height: auto;
-  display:flex;
-  align-items:center;
-  justify-content:center;
-  text-align:center;
-  padding: 80px 40px;
-  background:
-    linear-gradient(var(--line) 1px, transparent 1px),
-    linear-gradient(90deg, var(--line) 1px, transparent 1px);
-  background-size: 32px 32px;
-}
-.landing-content{ max-width: 560px; margin: 0 auto; }
-.landing-mark{ display:block; font-size: var(--boyut-landing-mark); color: var(--amber); margin-bottom: 20px; }
-.landing-title{
-  font-family: var(--font-display);
-  font-size: var(--boyut-landing-baslik);
-  font-weight: 500;
-  letter-spacing: 0.04em;
-  margin-bottom: 20px;
-}
-.landing-desc{
-  color: var(--ink-dim);
-  font-size: var(--boyut-landing-aciklama);
-  margin-bottom: 36px;
-}
-.landing-btn{
-  display:inline-block;
-  font-size: var(--boyut-landing-buton);
-  padding: 14px 28px;
-}
-.header-logo{
-  width: 32px; height: 32px;
-  --poster-color: transparent;
-  pointer-events: none;
-}
-.landing-logo{
-  width: 140px; height: 140px;
-  margin: 0 auto 20px;
-  --poster-color: transparent;
-  pointer-events: none;
-}
-.kategori-filtre{ display:flex; gap:10px; margin-bottom: 24px; flex-wrap: wrap; }
-.filtre-btn{
-  font-family: var(--font-mono);
-  font-size: var(--boyut-filtre-buton);
-  background: transparent;
-  border: 1px solid var(--line);
-  color: var(--ink-dim);
-  padding: 8px 14px;
-  cursor: pointer;
-}
-.filtre-btn:hover{ border-color: var(--steel); color: var(--ink); }
-.filtre-btn.aktif{ border-color: var(--amber); color: var(--amber); }
-
-/* ---------- Hero medya galerisi ---------- */
-.hero-viewer{ position: relative; }
-.hero-medya-ana{ width:100%; height:100%; }
-.hero-medya-ana model-viewer{ width:100%; height:100%; --poster-color: transparent; }
-.hero-medya-ana img{ width:100%; height:100%; object-fit:contain; background: var(--panel); display:block; }
-.medya-placeholder{
-  width:100%; height:100%;
-  display:flex; align-items:center; justify-content:center;
-  color:var(--ink-dim); font-family:var(--font-mono); font-size:var(--boyut-medya-placeholder);
-  text-align:center; padding:10px;
-}
-.hero-thumb-serit{
-  position:absolute; bottom:12px; left:12px; right:12px;
-  display:flex; gap:8px; overflow-x:auto;
-}
-.hero-thumb{
-  flex:0 0 auto; width:56px; height:56px;
-  border:2px solid var(--line); background:var(--bg);
-  padding:0; cursor:pointer; overflow:hidden;
-}
-.hero-thumb.aktif{ border-color: var(--amber); }
-.hero-thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
-.hero-thumb-3d{
-  display:flex; align-items:center; justify-content:center;
-  width:100%; height:100%;
-  font-family:var(--font-mono); font-size:var(--boyut-hero-thumb-3d); color:var(--steel);
-}
-
-/* ---------- Kart medya (görsel desteği) ---------- */
-.card-media img{
-  width:100%; height: 220px; object-fit: cover; display:block;
-}
-
-.onay-overlay{
-  position: fixed; inset: 0;
-  background: rgba(0,0,0,0.6);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  z-index: 100;
-}
-.onay-overlay.acik{ display: flex; }
-.onay-kutu{
-  background: var(--panel);
-  border: 1px solid var(--line);
-  padding: 32px;
-  max-width: 360px;
-  width: 90%;
-  text-align: center;
-}
-.onay-mesaj{
-  font-size: var(--boyut-onay-mesaj);
-  margin-bottom: 20px;
-  line-height: 1.6;
-}
-
-/* ---------- Sürüm 2.0 ekleri ---------- */
-.header-logo, .landing-logo{ object-fit: contain; display:block; }
-.product-card{ cursor:pointer; }
-.product-card:focus-visible, button:focus-visible, a:focus-visible{ outline: 2px solid var(--amber); outline-offset: 2px; }
-.kart-resim{ width:100%; height:220px; display:flex; align-items:center; justify-content:center; background:none; border:none; color:var(--ink-dim); font-family:var(--font-mono); font-size:12px; cursor:pointer; }
+.catalog,.custom-order{ max-width:1240px; margin:auto; padding:clamp(36px,5vw,68px) max(5vw,16px); scroll-margin-top:60px; }
+.catalog-header h2{ font-size:clamp(28px,3.6vw,42px); margin-bottom:20px; }
+.kategori-filtre{ display:flex; gap:10px; flex-wrap:wrap; margin-bottom:26px; }
+.filtre-btn{ min-height:44px; padding:8px 18px; border-radius:22px; border:1px solid var(--cizgi); background:var(--kagit); color:var(--yazi); font-weight:500; }
+.filtre-btn:hover{ border-color:var(--derin); } .filtre-btn.aktif{ background:var(--secili); border-color:var(--secili); color:var(--secyazi); }
+.product-grid{ display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:20px; }
+.product-card{ display:flex; flex-direction:column; background:var(--kagit); border-radius:var(--kose); overflow:hidden; border:1px solid var(--cizgi); cursor:pointer; }
+.product-card:hover{ border-color:var(--derin); }
+.card-media{ position:relative; background:linear-gradient(150deg,var(--gok),var(--gok2)); }
+.kart-resim{ display:flex; align-items:center; justify-content:center; width:100%; height:236px; border:0; background:none; color:var(--gokyazi); }
 .kart-resim img{ width:100%; height:100%; object-fit:contain; }
-.rozet-3b{ position:absolute; left:10px; bottom:10px; font-family:var(--font-mono); font-size:11px; padding:3px 8px; background:var(--bg); border:1px solid var(--line); color:var(--ink); }
-.hero-medya-ana{ position:relative; }
-.hero-medya-ana img, .hero-medya-ana model-viewer{ width:100%; height:100%; object-fit:contain; --poster-color: transparent; }
+.rozet-3b,.stok-etiket{ position:absolute; bottom:12px; left:12px; padding:3px 10px; border-radius:14px; background:#ffffffd9; color:var(--gokyazi); font-size:14px; font-weight:600; }
+.stok-etiket{ bottom:auto; left:auto; top:12px; right:12px; }
+.product-card-body{ padding:18px 20px 20px; display:flex; flex-direction:column; gap:4px; flex:1; }
+.product-name{ font-size:23px; } .product-meta{ color:var(--soluk); font-size:16px; }
+.product-row{ display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:auto; padding-top:14px; }
+.product-price{ font:700 22px Saira,sans-serif; } .fiyatsiz{ font:500 16px Figtree,system-ui,sans-serif; color:var(--soluk); }
+
+.siparis-bandi{ background:var(--bant); }
+.custom-order{ display:grid; grid-template-columns:1fr 1.1fr; gap:clamp(20px,5vw,72px); align-items:start; }
+.custom-order .catalog-header{ grid-column:1; } .custom-order-desc{ grid-column:1; color:var(--soluk); max-width:44ch; margin-top:-24px; }
+.custom-order-form{ grid-column:2; grid-row:1 / span 3; display:grid; gap:16px; background:var(--kagit); padding:clamp(18px,3vw,32px); border-radius:var(--kose); }
+label{ display:grid; gap:6px; font-weight:600; font-size:16px; }
+input,textarea{ width:100%; min-height:48px; padding:10px 12px; border-radius:6px; border:1px solid var(--alanc); background:var(--alan); color:var(--yazi); font-weight:400; font-size:17px; resize:vertical; }
+input:focus,textarea:focus{ outline:3px solid #8fc0dc88; border-color:var(--derin); }
+.custom-order-status,#sepetDurum{ font-weight:600; min-height:1.5em; }
+
+.cart-panel{ position:fixed; inset:0 0 0 auto; width:min(430px,94vw); height:100dvh; z-index:40; background:var(--kagit); display:flex; flex-direction:column; transform:translateX(100%); visibility:hidden; transition:transform .25s,visibility .25s; overflow-y:auto; }
+.cart-panel.open{ transform:none; visibility:visible; }
+.cart-panel-header{ display:flex; justify-content:space-between; align-items:center; padding:14px 20px; background:var(--gok); color:var(--gokyazi); font-size:20px; }
+.cart-panel-header button{ width:44px; height:44px; border:0; background:none; color:inherit; font-size:20px; }
+.cart-items{ flex:1 0 auto; padding:14px 20px; display:grid; align-content:start; }
+.cart-item{ display:flex; justify-content:space-between; gap:12px; padding:14px 0; border-bottom:1px solid var(--cizgi); }
+.cart-item-name{ font-weight:600; } .cart-item-fiyat,.cart-item-meta{ color:var(--soluk); }
+.cart-item-qty{ display:flex; align-items:center; gap:14px; margin-top:8px; }
+.qty-btn{ width:44px; height:44px; border-radius:6px; border:1px solid var(--cizgi); background:var(--zemin); color:var(--yazi); font-size:20px; }
+.cart-item-remove{ align-self:flex-start; min-height:44px; border:0; background:none; color:var(--amber); font-weight:600; text-decoration:underline; text-underline-offset:4px; }
+.cart-footer{ display:grid; gap:14px; padding:18px 20px 24px; background:var(--zemin); border-top:1px solid var(--cizgi); }
+.cart-total-row{ display:flex; gap:16px; justify-content:space-between; font:700 21px Saira,sans-serif; } .cart-note{ font-size:15px; color:var(--soluk); }
+#sepetDurum:empty{ display:none; }
+.cart-overlay{ position:fixed; inset:0; background:#17374a80; opacity:0; pointer-events:none; transition:opacity .2s; z-index:30; } .cart-overlay.open{ opacity:1; pointer-events:auto; }
+.onay-overlay{ position:fixed; inset:0; background:#17374a99; display:none; place-items:center; padding:20px; z-index:100; } .onay-overlay.acik{ display:grid; }
+.onay-kutu{ background:var(--kagit); border-radius:var(--kose); padding:32px; max-width:400px; text-align:center; } .onay-mesaj{ margin-bottom:20px; font-size:18px; }
 .tuzak{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-.catalog{ scroll-margin-top:70px; } .custom-order{ scroll-margin-top:70px; }
-@media (max-width: 600px){
-  .site-header{ padding:12px 14px; gap:10px; flex-wrap:wrap; }
-  .site-nav{ order:3; width:100%; gap:18px; }
-  .site-nav a{ padding:6px 0; }
-  .hero-spec{ padding:28px 18px; } .catalog, .custom-order{ padding:40px 16px; }
-  .landing{ padding:56px 20px; } .landing-title{ font-size:36px; }
-  .custom-order-form input, .custom-order-form textarea, .cart-field input{ font-size:16px; }
-  .btn-add, .filtre-btn, .qty-btn{ min-height:40px; } .qty-btn{ width:40px; }
+.medya-placeholder{ height:100%; display:grid; place-items:center; color:var(--gokyazi); }
+
+.site-footer{ background:var(--gok); color:var(--gokyazi); padding:32px max(5vw,16px); display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px 24px; } #surumBilgisi{ font-size:14px; opacity:.75; }
+.landing{ background:linear-gradient(115deg,var(--gok),var(--gok2)); color:var(--gokyazi); padding:clamp(56px,10vw,130px) max(5vw,16px); }
+.landing-content{ max-width:1240px; margin:auto; } .landing-logo{ margin:0 0 24px !important; object-fit:contain; } .landing-title{ font-size:clamp(38px,6vw,64px); } .landing-desc{ max-width:46ch; font-size:19px; margin:16px 0 28px; }
+@media (max-width:860px){ .hero{ grid-template-columns:1fr; } .hero-viewer{ height:400px; } .custom-order{ grid-template-columns:1fr; } .custom-order-form{ grid-column:1; grid-row:auto; } }
+@media (max-width:620px){ .site-header{ position:static; } .site-nav{ order:3; width:100%; margin:0; gap:18px; } .site-nav a{ padding:6px 0; } .cart-btn{ margin-left:auto; } .brand{ font-size:20px; } }
+@media (prefers-reduced-motion:reduce){ *{ transition:none !important; scroll-behavior:auto !important; } }
+.cart-total-row span:last-child{ text-align:right; }
+
+.header-logo,.landing-logo{ filter:var(--isaret); }
+model-viewer{ --progress-bar-color:transparent; --progress-mask:transparent; }
+.kategori-filtre{ gap:12px; }
+@media (max-width:620px){
+  .site-header{ padding-block:14px 6px; row-gap:10px; }
+  .site-nav{ justify-content:space-between; gap:10px; border-top:1px solid #17374a26; padding-top:4px; }
+  .product-row{ gap:16px; } .product-grid{ gap:26px; }
 }

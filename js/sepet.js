@@ -22,14 +22,14 @@ function sepetiCiz() {
   const satirlar = sepetOku().map(k => ({ adet: k.adet, urun: URUNLER.find(u => u.id === k.id) })).filter(s => s.urun);
   bul("sepetSayac").textContent = satirlar.reduce((t, s) => t + s.adet, 0);
   const toplam = satirlar.reduce((t, s) => t + (s.urun.fiyat || 0) * s.adet, 0);
-  const etiketsiz = satirlar.some(s => s.urun.fiyat === null);
-  bul("sepetToplam").textContent = [toplam ? para(toplam) : "", etiketsiz ? "ETİKETSİZLER" : ""].filter(Boolean).join(" + ") || "———";
+  bul("sepetToplam").textContent = para(toplam);
+  bul("sepetToplam").parentElement.style.display = toplam ? "" : "none";
   if (!satirlar.length) { bul("sepetIcerik").replaceChildren(oge("p", "cart-item-meta", "Sepetiniz boş.")); return; }
   bul("sepetIcerik").replaceChildren(...satirlar.map(s => {
     const satir = oge("div", "cart-item");
     const sol = oge("div");
     sol.appendChild(oge("div", "cart-item-name", s.urun.isim));
-    sol.appendChild(oge("div", "cart-item-fiyat", s.urun.fiyat === null ? "ETİKETSİZ" : "Toplam= " + para(s.urun.fiyat * s.adet)));
+    sol.appendChild(oge("div", "cart-item-fiyat", s.urun.fiyat === null ? "İletişime geçiniz" : para(s.urun.fiyat * s.adet)));
     const adet = oge("div", "cart-item-qty");
     const azalt = oge("button", "qty-btn", "−"), artir = oge("button", "qty-btn", "+"), kaldir = oge("button", "cart-item-remove", "Kaldır");
     azalt.setAttribute("aria-label", "Azalt"); artir.setAttribute("aria-label", "Artır");
